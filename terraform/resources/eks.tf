@@ -54,10 +54,9 @@ module "eks" {
   subnet_ids = module.vpc.private_subnets
   cluster_endpoint_public_access = true
 
-  # Pinned; bump add-ons to the new version's EKS default on each cluster_version upgrade.
   cluster_addons = {
     aws-ebs-csi-driver = {
-      addon_version = "v1.68.1-eksbuild.1"
+      addon_version = "v1.40.1-eksbuild.1"
     }
     kube-proxy = {
       addon_version = "v1.32.13-eksbuild.72"
