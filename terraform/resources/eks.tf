@@ -59,13 +59,10 @@ module "eks" {
       addon_version = "v1.40.1-eksbuild.1"
     }
     kube-proxy = {
-      addon_version = "v1.32.13-eksbuild.72"
+      addon_version = "v1.31.2-eksbuild.3"
     }
     coredns = {
-      addon_version = "v1.11.4-eksbuild.104"
-    }
-    vpc-cni = {
-      addon_version = "v1.22.4-eksbuild.14"
+      addon_version = "v1.11.3-eksbuild.1"
     }
   }
 
