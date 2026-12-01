@@ -56,6 +56,8 @@ module "eks" {
 
   cluster_addons = {
     aws-ebs-csi-driver = {
+      # Pinning version to avoid unexpected updates to EKS via terraform
+      # Explicitly update this to update version
       addon_version = "v1.40.1-eksbuild.1"
     }
     kube-proxy = {
