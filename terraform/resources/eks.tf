@@ -60,6 +60,12 @@ module "eks" {
       # Explicitly update this to update version
       addon_version = "v1.40.1-eksbuild.1"
     }
+    kube-proxy = {
+      addon_version = "v1.31.2-eksbuild.3"
+    }
+    coredns = {
+      addon_version = "v1.11.3-eksbuild.1"
+    }
   }
 
   eks_managed_node_group_defaults = {
