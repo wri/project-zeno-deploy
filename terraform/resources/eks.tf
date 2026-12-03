@@ -48,7 +48,7 @@ module "eks" {
   version = "20.28.0"
 
   cluster_name    = local.cluster_name
-  cluster_version = "1.34"
+  cluster_version = "1.35"
 
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.private_subnets
@@ -61,10 +61,10 @@ module "eks" {
       addon_version = "v1.40.1-eksbuild.1"
     }
     kube-proxy = {
-      addon_version = "v1.31.2-eksbuild.3"
+      addon_version = "v1.35.3-eksbuild.69"
     }
     coredns = {
-      addon_version = "v1.11.3-eksbuild.1"
+      addon_version = "v1.13.2-eksbuild.75"
     }
   }
 
