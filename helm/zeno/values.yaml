@@ -187,6 +187,15 @@ zeno:
     enabled: true
     schedule: "0 2 * * *"   # 02:00 UTC daily, off-peak
 
+  # Routes API traffic to the API on ECS: a weighted share, plus every request
+  # with the header set to the value below. Off while host is empty.
+  ecsTraffic:
+    host: ""
+    port: 31000
+    weight: 0
+    header: X-Backend
+    headerValue: ecs
+
   api:
     host: api.globalnaturewatch.org
     replicas: 2
