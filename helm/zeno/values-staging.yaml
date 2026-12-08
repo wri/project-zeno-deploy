@@ -19,6 +19,10 @@ zeno:
     host: langfuse.staging.globalnaturewatch.org
 
 
+  ecsTraffic:
+    host: horizon-ephemeral-1661279556.us-east-1.elb.amazonaws.com
+    weight: 0
+
   api:
     host: api.staging.globalnaturewatch.org
     autoscaling:
