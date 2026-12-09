@@ -1,0 +1,39 @@
+{{- if .Values.zeno.ecsTraffic.host }}
+# Sends a weighted share of API traffic, plus any request carrying the header
+# below, to the API running on ECS instead of the pods in this cluster.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-api-ecs
+spec:
+  type: ExternalName
+  externalName: {{ .Values.zeno.ecsTraffic.host }}
+  ports:
+    - port: {{ .Values.zeno.ecsTraffic.port }}
+      targetPort: {{ .Values.zeno.ecsTraffic.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-ingress-ecs
+  annotations:
+    # ingress-nginx's name for a weighted second backend on the same host.
+    nginx.ingress.kubernetes.io/canary: "true"
+    nginx.ingress.kubernetes.io/canary-weight: {{ .Values.zeno.ecsTraffic.weight | quote }}
+    nginx.ingress.kubernetes.io/canary-by-header: {{ .Values.zeno.ecsTraffic.header | quote }}
+    nginx.ingress.kubernetes.io/canary-by-header-value: {{ .Values.zeno.ecsTraffic.headerValue | quote }}
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "360"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: {{ .Values.zeno.api.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-api-ecs
+                port:
+                  number: {{ .Values.zeno.ecsTraffic.port }}
+{{- end }}
