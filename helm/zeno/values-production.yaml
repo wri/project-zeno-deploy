@@ -29,6 +29,8 @@ zeno:
         memory: "2Gi"
       limits:
         memory: "4Gi"
+    image:
+      tag: 30a3fa4165c2d114640d51bc6e43310978edd99d
 
   env_config:
     LANGFUSE_HOST: https://langfuse.globalnaturewatch.org
