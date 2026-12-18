@@ -109,7 +109,6 @@ jobs:
         run: |
           helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
           helm repo add jetstack https://charts.jetstack.io
-          helm repo add eoapi https://devseed.com/eoapi-k8s/
           helm repo add autoscaler https://kubernetes.github.io/autoscaler
           helm repo update
 
@@ -243,18 +242,3 @@ jobs:
           --set zeno.env_secrets.WRI_BEARER_TOKEN="${{ secrets.WRI_BEARER_TOKEN }}"
           --set zeno.env_secrets.OPENROUTER_API_KEY="${{ secrets.OPENROUTER_API_KEY }}"
           --set zeno.db_secrets.POSTGRES_PASSWORD="${{ secrets.DATABASE_PASSWORD }}"
-      # Deploy eoapi
-      - name: Deploy eoapi
-        if: |
-          github.event_name == 'push' && 
-          (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
-        working-directory: ./helm
-        run: >
-          helm upgrade --install 
-          eoapi
-          eoapi/eoapi
-          --version 0.7.0
-          -f eoapi/values.yaml
-          -f eoapi/values-${{ env.ENVIRONMENT }}.yaml
-          --namespace eoapi
-          --create-namespace
