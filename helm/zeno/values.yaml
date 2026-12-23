@@ -213,7 +213,7 @@ zeno:
         memory: "4Gi"
     image:
       repository: public.ecr.aws/b7u8b0a6/project-zeno/zeno
-      tag: bb80128e915c9d8c2d2ee4b4238977d2225f916d
+      tag: 1371e9a6810e6d54f8fb5b3379ce772a63705446
 
   shell:
     replicas: 0
